@@ -1,0 +1,9 @@
+# Ignore raw data files
+data/*
+*.csv
+*.xlsx
+
+# Ignore Python runtime artifacts
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
