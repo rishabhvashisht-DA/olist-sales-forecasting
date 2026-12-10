@@ -1,12 +1,12 @@
 # Olist E-Commerce Sales Forecasting & Predictive Analysis
 
 ## Project Overview
-This project delivers a production-grade predictive forecasting pipeline using over 15,000 transaction records from the Brazilian Olist E-Commerce Public Dataset. The system aggregates raw, noisy transactional data into a uniform daily calendar time-series to predict Gross Merchandise Volume (GMV). This architecture allows enterprise supply chain managers to accurately optimize operational resource allocation and inventory buffers.
+This project delivers a production-grade predictive forecasting pipeline using over 90,000 transaction records from the Brazilian Olist E-Commerce Public Dataset. The system aggregates raw, noisy transactional data into a uniform daily calendar time-series to predict Gross Merchandise Volume (GMV). This architecture allows enterprise supply chain managers to accurately optimize operational resource allocation and inventory buffers.
 
 ## Directory Structure
 ```text
 olist-sales-forecasting/
-¦
+Â¦
 +-- data/                  # Raw Olist CSV files (Local only, ignored by Git)
 +-- notebooks/             # Advanced feature engineering & modeling scripts
 +-- outputs/               # Metric performance plots & error distribution charts
@@ -28,7 +28,7 @@ The underlying transaction distribution shows a heavy structural surge during mi
 To guarantee robust generalization and completely prevent chronological data leakage, performance evaluation was conducted using a rigorous **5-Fold Forward-Chaining Time Series Cross-Validation** strategy (`TimeSeriesSplit`).
 
 ### Validated Metric Performance
-* **Mean Cross-Validated R² Score:** `0.6830` (Explains 68.3% of total revenue variance, peaking at `0.9038` in the final operational fold).
+* **Mean Cross-Validated RÂ² Score:** `0.6830` (Explains 68.3% of total revenue variance, peaking at `0.9038` in the final operational fold).
 * **Mean Cross-Validated RMSE:** `BRL R$ 4,352.24`
 
 The final model alignment tracks historical demand movements effectively across the out-of-sample forward validation set:
@@ -42,9 +42,9 @@ To validate the underlying parameters, the forecasting error distribution (resid
 
 ### Key Mathematical Revenue Drivers
 Based on trained regularized Ridge model coefficient weights:
-1. `Month_Cos` (-525.02) — Quantifies macroeconomic seasonal retail drops/crests.
-2. `order_id` (+153.10) — Scalable absolute transaction volume multiplier.
-3. `Day_Cos` (-59.90) — Captures structural weekly customer checkout habits.
+1. `Month_Cos` (-525.02) â€” Quantifies macroeconomic seasonal retail drops/crests.
+2. `order_id` (+153.10) â€” Scalable absolute transaction volume multiplier.
+3. `Day_Cos` (-59.90) â€” Captures structural weekly customer checkout habits.
 
 ## How To Reproduce
 1. Clone the repository: `git clone https://github.com`
